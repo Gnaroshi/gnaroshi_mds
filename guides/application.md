@@ -25,6 +25,7 @@ Native·desktop·CLI·로컬 도구 개발과 앱·브라우저 데이터 이전
 - Owner가 특정 개인 기기에 변경본을 바로 설치하는 검수 workflow를 명시한 프로젝트는 검증된 변경 후 같은 작업에서 해당 기기의 업데이트 설치까지 수행한다. Source-only 요청이 없으면 매번 설치 지시를 다시 요구하거나 캡처 전달로 끝내지 않는다. 기존 데이터·서명·app identity를 유지하고 설치 성공을 확인한다. 연결·잠금·서명 또는 미저장 작업 때문에 진행할 수 없으면 미설치 상태와 필요한 조치를 알리며, 다른 기기나 공개 배포로 권한을 확대하지 않는다.
 - installer나 disk image처럼 느린 배포 산출물은 매 edit마다 만들지 않고 명시적인 release/bundle 명령에서만 생성한다.
 - external provider는 protocol/interface 뒤에 두고 mock과 real provider를 분리한다.
+- Owner가 앱의 번역에 현재 ChatGPT 로그인으로 Codex를 쓰도록 지정하면 명시적인 번역 동작에서 로그인된 Codex CLI를 사용한다. 사용자 설정·도구 호출을 배제한 한 번의 텍스트 요청으로 제한하고, API 키와 로컬 모델로 자동 전환하지 않는다. 전송 대상, 로그인 필요 상태와 취소를 앱에서 알려준다.
 - 다른 Gnaroshi application과 연결할 때는 [`app-integration.md`](app-integration.md)의 independent-app, manifest, typed-adapter와 degraded-mode contract를 적용한다.
 - Release에서 fake data로 조용히 fallback하지 않는다.
 - credential은 client code나 repository에 넣지 않는다.
