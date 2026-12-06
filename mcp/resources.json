@@ -37,6 +37,13 @@
     "path": "guides/research.md"
   },
   {
+    "uri": "gnaroshi://guides/research-presentations",
+    "name": "research-presentations-guide",
+    "title": "Research Presentations and Speaker Notes",
+    "description": "Start here for research or course slide decks, annotated revisions, multilingual speaker notes and timed talks.",
+    "path": "guides/research-presentations.md"
+  },
+  {
     "uri": "gnaroshi://guides/application",
     "name": "application-guide",
     "title": "Application Guide",

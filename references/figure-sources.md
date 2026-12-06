@@ -15,7 +15,7 @@
 
 ## 논문 발표 슬라이드와 원고
 
-2026-11-26에 아래 버전의 원문을 확인했다. [연구 발표 지침](../guides/research.md#논문-슬라이드와-발표-원고-편집)에 반영한 편집 판단의 출처다.
+아래 제작 스킬의 인용 버전은 2026-11-26에 확인했다. [연구 발표 자료와 대본](../guides/research-presentations.md)에 적용하는 편집 판단의 출처다.
 
 | 원문 | 확인한 방식과 적용 판단 |
 | --- | --- |
@@ -25,3 +25,15 @@
 | [dmmdea/humanize-presentations](https://github.com/dmmdea/humanize-presentations/blob/9510a5f5ae6c2689ffc0c4d77f68194c1eaee7f3/README.md) | 기존 PPT 교정에 특화된 참고다. 제목과 화면 요소가 같은 내용을 반복하는지, 발표자 설명이 화면에 그대로 올라와 있는지 확인한다. 과제가 요구하는 제목·절·비교 구조를 보존한다. |
 
 공개 저장소의 예시는 편집 근거로 참고한다. 과제의 필수 내용, 사용자가 지정한 디자인, 논문의 수치와 출처를 우선한다.
+
+### 연구자 발표 사례와 시간 배분
+
+2026-12-06에 다음 원문을 확인했다. 첫 두 자료에서는 화면을 직접 비교하고, 뒤 세 자료에서는 이야기의 순서와 시간 배분을 확인한다.
+
+| 원문 | 비교할 장면과 편집에 적용할 점 |
+| --- | --- |
+| [Sun 등, D2S, NAACL 2021, 그림 1](https://aclanthology.org/2021.naacl-main.111.pdf#page=1) | 저자의 슬라이드와 논문에서 자동 제작한 슬라이드를 나란히 본다. 어떤 실험 근거와 설명이 선택됐는지 비교한다. 비교 대상은 해당 논문의 시스템이 생성한 슬라이드다. |
+| [MIT CEE Communication Lab, Redesigning Existing Figures for Slides, 2024](https://mitcommlab.mit.edu/cee/2024/01/15/redesigning-existing-figures-for-slides/) | 연구 그림 원본과 발표용 변형을 비교해 발표자가 짚을 요소를 남기는 방식을 본다. 버린 정밀도가 발표 주장을 바꾸는지 확인한다. |
+| [MIT EECS Communication Lab, Slide Presentation](https://mitcommlab.mit.edu/eecs/commkit/slideshow/) | 청중과 발표 목적을 정하고, 각 결과가 처음 제기한 질문에 어떻게 답하는지 따진다. |
+| [University of Sydney, Structure your presentation](https://www.sydney.edu.au/students/learning-support/study-skills/oral-presentations/structure-presentation.html) | 목차·제목으로 현재 위치를 알리고, 앞서 설명한 내용을 다음 질문에 연결하는 말을 설계한다. |
+| [Bourne, Ten Simple Rules for Making Good Oral Presentations, PLOS Computational Biology, 2007](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.0030077) | 청중이 기억할 내용을 선별하고, 실제 말할 속도와 배정 시간으로 연습한다. |
