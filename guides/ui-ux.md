@@ -83,6 +83,7 @@ Safety, accessibility와 data integrity를 훼손하지 않는 범위에서 다�
 - Owner가 창의적인 개인 identity interaction을 명시적으로 요청하면 작은 hover 효과만으로 요청을 충족했다고 보고하지 않는다. 승인된 identity를 보존한 opt-in 변형·입체·재질 반응을 실제 입력과 상태 전환으로 구현할 수 있다. 본문·근거 미디어와 분리하고 keyboard, reset, reduced-motion, 실패 시 원본 fallback을 제공하며, 무거운 engine은 요청 시에만 load하고 idle·offscreen·background에서는 render를 멈춘다.
 - Motion의 체감도를 높이려고 section 전체를 이동시켜 인접 content와의 거리를 벌리지 않는다. 같은 scroll 위치의 일반·reduced-motion 화면에서 관계별 간격을 비교하고, current state·방향·요청한 펼침에 움직임을 집중한다. 글자나 수치를 읽어야 하는 evidence media는 hover 확대·inset 장식으로 잘라내지 않으며, 강조와 확대 열기를 구분한다.
 - Experimental interaction API는 normal navigation, reload, locale switch, focus 또는 requestAnimationFrame lifecycle을 불안정하게 만들면 해당 경로에서 opt out하거나 안정된 fallback으로 되돌린다. 최신 기술 사용 자체를 acceptance criterion보다 우선하지 않는다.
+- 개인 사이트의 interaction은 방문자가 사람의 identity를 이해하거나 실제 작업을 살펴보는 데 도움이 되어야 한다. 별도 요청 없는 미니게임이나 악기 등 본문과 무관한 장치로 빈 공간을 채우지 않는다. 첫 화면뿐 아니라 다음 섹션의 순서, 정렬, 여백까지 함께 검토한다.
 - Hidden accessibility instruction은 실제 interaction contract와 일치해야 하고 layout utility가 정의되지 않아 visible text로 새지 않도록 component test와 packaged runtime에서 확인한다. Keyboard 도움말이 routine task에 필요하지 않으면 toolbar의 Help/Guide처럼 요청 가능한 위치로 이동한다.
 
 ## Timeline과 interactive plot
