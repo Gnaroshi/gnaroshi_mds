@@ -50,6 +50,7 @@ Safety, accessibility와 data integrity를 훼손하지 않는 범위에서 다�
 - 하나의 navigation scope 안에서는 current/selected 상태가 하나만 보여야 한다. Route current, hash/location current, selected tab이 동시에 peer item처럼 보이면 안 되며, page-level current와 in-page current를 함께 보여야 하면 hierarchy를 분리하거나 route current를 비활성화한다.
 - Current item은 시각 affordance와 semantics가 일치해야 한다. 현재 item이 inert label이면 hover, pointer, click/reload affordance를 제거하고, link로 유지한다면 repeated action의 의미와 selected style을 명확히 구분한다.
 - 공개 evidence나 실제 기능이 없는 capability는 disabled menu나 빈 dashboard로 광고하지 않고 숨긴다. route 보존이 필요하면 direct navigation에서 제외한다.
+- 첫 페이지에서 특정 본문 섹션을 빼 달라는 요청은 같은 이름의 공통 메뉴나 목적지도 제거하라는 뜻으로 확대 해석하지 않는다. 내비게이션 변경이 명시되지 않았다면 데스크톱과 모바일의 메뉴, 기존 URL을 유지한다.
 
 ## Interaction response contract
 
