@@ -5,6 +5,7 @@
 | 작업 | 읽을 문서 |
 | --- | --- |
 | 논문 조사·읽기·재현, 학습·평가, 연구 주제, 원고 검토 | [research](guides/research.md) |
+| 혼자 다시 읽을 연구 노트·실험 기록·스터디 자료 (PPTX·PDF·Markdown 포함) | [연구 노트와 스터디 자료](guides/research-notes.md) (MCP `gnaroshi://guides/research-notes`) |
 | 수업·연구실·학회 발표용 PPT, 발표 대본·시간 배분, 슬라이드 코멘트·번역·디자인 개정 | [연구 발표 자료와 대본](guides/research-presentations.md) (MCP `gnaroshi://guides/research-presentations`) |
 | 학생 과제의 문제풀이·제출 코드 채점 | [assignment-grading](guides/assignment-grading.md) |
 | Native·desktop·CLI·로컬 도구 개발 | [application](guides/application.md) |

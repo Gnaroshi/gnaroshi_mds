@@ -37,10 +37,17 @@
     "path": "guides/research.md"
   },
   {
+    "uri": "gnaroshi://guides/research-notes",
+    "name": "research-notes-guide",
+    "title": "Research Notes and Study Materials",
+    "description": "Use for self-reading research notebooks, study notes and experiment records in PPTX, PDF or Markdown. Trace methods, observations, comparisons and research decisions to their evidence.",
+    "path": "guides/research-notes.md"
+  },
+  {
     "uri": "gnaroshi://guides/research-presentations",
     "name": "research-presentations-guide",
     "title": "Research Presentations and Speaker Notes",
-    "description": "Start here for research or course slide decks, annotated revisions, multilingual speaker notes and timed talks.",
+    "description": "Use for talks delivered to an audience, speaker notes, timing, or presentation revisions.",
     "path": "guides/research-presentations.md"
   },
   {
