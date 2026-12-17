@@ -77,6 +77,7 @@ Safety, accessibility와 data integrity를 훼손하지 않는 범위에서 다�
 - Motion acceptance는 animation 선언 유무가 아니라 정상 속도에서 변화가 인지되는지로 판단한다. 시작·중간·종료 frame 또는 실제 계산값을 비교하고, text contrast와 layout geometry는 모든 frame에서 유지하며, reduced-motion에서는 동일한 정보와 action state를 즉시 제공한다.
 - Interactive web experience를 요청하면 첫 주요 탐색 경로에 발견 가능한 state-changing 조작을 제공한다. Hover 반응이나 숨겨진 identity 효과만으로 사이트 전체의 interactive 요구를 충족했다고 보고하지 않는다. 선택·직접 조작은 실제 content와 맥락을 바꾸며, pointer·touch·keyboard와 정적 fallback에서 같은 정보 경계를 유지한다.
 - Owner가 immersive 3D와 pointer-reactive background를 명시적으로 요청하면 작은 hover·carousel 개선으로 범위를 축소하지 않는다. 첫 viewport에서 발견되는 실제 공간 장면과 직접 조작을 검수하며, 관련 사례는 가능하면 로딩 화면이 아니라 완성된 장면과 입력 후 상태까지 직접 확인한다. 접근·렌더링이 막힌 사례는 확인한 부분과 미확인 부분을 분리해 기록한다.
+- 공간을 중심으로 한 디자인은 배경, 입체물, 본문의 재질·빛 방향·강조색을 함께 정한다. 여러 면에 3D를 요청하면 한 장면을 반복하지 말고 각 내용과 연결된 물체를 만든다. 장면과 본문이 만나는 지점, 탭 전환 직후와 전체 스크롤 화면을 함께 보고 분리돼 보이면 배경을 포함해 다시 조정한다.
 - 회전하는 입체 로고는 원본과 정면을 대조하고, 사선·측면·뒷면과 최대 기울기에서 윤곽 잘림, 면 사이 틈, 두께와 재질을 확인한다. 캔버스가 비어 있지 않다는 검사만으로 시각 검수를 대체하지 않는다.
 - Expressive scene은 text·navigation·실제 evidence와 다른 rendering layer로 둔다. Pointer나 camera가 움직이는 동안에도 본문 영역을 침범하지 않으며, abstract illustration을 측정 결과나 실제 제품 상태처럼 설명하지 않는다. Renderer load 성공만으로 통과시키지 말고 실제 painted pixels, 입력 전후 형태 변화, pause, offscreen stop, 최소 화면의 framing을 확인한다.
 - 공간 장면도 페이지의 주제·실제 자료·탐색 결과를 연결해야 한다. 무관한 도형을 여러 페이지에 반복하거나 숨겨진 효과만 추가해 interactive 요구를 충족했다고 판단하지 않는다. 참고 사례는 실제 구현·공개 source·prompt 예시를 구분하고, prompt 파일만 있는 저장소를 검증한 앱으로 소개하지 않는다.
