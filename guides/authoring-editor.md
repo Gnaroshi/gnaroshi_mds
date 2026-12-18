@@ -22,7 +22,8 @@ Markdown·수식·미디어 편집기 구현에 적용한다. 공통 상호작�
 - Structured record가 JSON/YAML source를 가질 때 routine workflow는 raw source editor가 아니라 사람이 읽는 field, state, relationship, current/proposed diff와 explicit Apply를 제공한다. Raw source는 `Source` 또는 `Technical details` escape hatch로 유지한다.
 - Structured Apply는 schema validation, exact target identity, duplicate/idempotency, expected-current-content와 stale selection을 확인한다. Pending/success/error를 같은 component에 유지하고 source record, target record와 Recovery 중 무엇이 보존됐는지 명시한다.
 - Translation처럼 두 document의 관계를 편집하는 surface는 source/target locale·title·availability, missing/stale/conflict와 양쪽 Preview/Edit action을 먼저 보여준다. Pair status update는 document content save 및 publish와 분리하고 raw pair source는 escape hatch로 둔다.
-- Published source를 authoring할 때 source Save, public projection Preview, private checkpoint와 Publish를 구분한다. 현재 상태는 저장 동작 옆에 짧게 표시하고, 매번 같은 “저장은 발행이 아님” 설명을 상시 반복하지 않는다. 저장 범위와 발행 절차는 같은 맥락의 작은 정보 disclosure에서 keyboard·click으로 확인할 수 있게 하며 실제 공개 동작에서는 영향·안전 경계를 명시한다.
+- 저장 상태는 저장 동작 옆에 한 줄로 표시한다. 한국어·영어와 좁은 편집 영역에서 상태가 바뀌어도 버튼이 밀리지 않아야 한다. 저장 범위는 작은 정보 disclosure에서 keyboard·click으로 확인할 수 있게 한다.
+- 저장과 발행은 구분하되 작성 화면에서 선택한 글의 공개 미리보기까지 바로 이어지게 한다. 공개 주소·범위·이미지와 함께 기록할 원본 변경을 보여 주고, 한 번의 명시적 발행으로 이력 저장부터 반영 확인까지 진행한다. 검토 이후 내용이 바뀌거나 다른 문서가 함께 공개될 때는 다시 검토한다. 실패한 단계와 재시도 동작을 같은 곳에 둔다.
 - 사용자 분류와 고정 publication taxonomy를 혼동하지 않는다. 개인 문서의 분류는 추가·제거·다시 찾기가 가능해야 하며, list 입력을 매 키마다 정규화해 delimiter나 한글 조합이 사라지게 하지 않는다. 공개 schema의 고정 종류를 늘리는 일과 개인 label을 편집하는 일을 분리한다.
 - 작성·게시 workflow는 다시 찾기·열기·수정·재게시까지 검증한다. 전체 작성 목록에서 draft와 게시용 원문을 함께 찾을 수 있게 하고 공개 완료 여부와 원문 위치를 혼동하지 않는다. 외부 editor·terminal 변경은 bounded local refresh로 감지하며 깨끗한 편집기는 갱신하고 미저장 편집은 비교·Recovery 뒤 명시적으로 전환한다. 목록 갱신이 선택·cursor·사용자 입력을 초기화하지 않아야 하며 이동된 문서는 stable ID로 찾되 중복 identity는 임의 선택하지 않는다.
 - Markdown canonical source와 renderer는 [CommonMark](https://spec.commonmark.org/spec) block/inline precedence를 기본으로 하고 필요한 GFM/math/approved MDX 확장만 명시적으로 추가한다. Source, Preview, public renderer가 서로 다른 비명시적 dialect를 사용하지 않게 fixture로 검증한다.
@@ -40,7 +41,7 @@ Markdown·수식·미디어 편집기 구현에 적용한다. 공통 상호작�
 ## Screenshots and images
 
 - 새 문서는 고유한 문서 폴더 안에 본문과 소유 이미지·참고 첨부를 함께 보관한다. 폴더 identity는 표시 제목·공개 주소와 분리하고 제목 변경·발행 준비가 첨부 연결을 깨뜨리지 않게 한다. 기존 평면 문서와 공용 asset은 계속 읽으며 일괄 이동은 별도 검토 없이 수행하지 않는다.
-- 첨부 목록은 현재 문서에 묶인 파일만 보여 주고 이미지 설명, 본문 삽입, 링크 제거와 공개 선택을 같은 맥락에서 제공한다. 링크 제거는 원본 파일 삭제가 아니며 미사용 파일과 복구에 필요한 파일은 보존한다. 일반 참고 파일의 비공개 보관과 발행용 이미지 승인은 별도 경계다.
+- 작성자가 본문에 새로 삽입한 문서 소유 이미지는 해당 글의 발행 검토에 기본 포함하며, 이미지마다 재승인을 요구하지 않는다. 초안은 계속 비공개다. 기존 비공개 지정, 명시적으로 제외한 이미지와 일반 참고 파일은 자동으로 공개하지 않는다. 첨부 목록에서 설명 수정·제외·재삽입을 제공한다. 마지막 사용처를 지우면 발행 대상에서 빼되 원본 파일은 보존한다. 취소·다시 실행·저장 후 재열기까지 확인한다.
 - 첨부는 지원 형식·실제 내용·크기·소유 경로를 검증하고 자동 실행하거나 원격으로 올리지 않는다. 미리보기·발행·보관·복구에서 같은 문서의 파일을 사용하며 동일 파일명이 다른 문서의 파일을 대신하지 않도록 소유 identity를 확인한다.
 - Image import는 native user selection, clipboard 또는 explicit drop처럼 user activation이 있는 경로에서만 시작한다. Broad filesystem permission이나 repository-wide external asset scan을 요구하지 않는다.
 - Canonical repository 안의 bounded asset directory로 copy하고 absolute local path를 Markdown, preview, log 또는 public content에 쓰지 않는다.

@@ -25,7 +25,7 @@ Signing은 이미 승인된 permission을 안정된 application identity에 연�
 - Owner가 변경 때마다 이 Mac에 설치하고 Spotlight에 반영하도록 지정한 앱은 기능 추가, 코드·번들 데이터 수정과 새 build를 같은 작업에서 서명·설치한다. Spotlight 창을 열지 말라는 요청이 있으면 앱 이름으로 인덱스와 등록된 경로를 검사하고, 설치본을 숨김·백그라운드로 실행해 경로와 실행 상태를 확인한 뒤 검증용 instance를 종료한다. Spotlight 창을 통한 실행과 백그라운드 실행의 검증 결과를 구분해 기록한다.
 - Clean reinstall을 요청받으면 기존 설치본과 앱 전용 캐시·창 복원 상태를 정리한 뒤 표준 설치 스크립트를 실행한다. 설치와 실행을 확인한 뒤 교체용 staging, rollback bundle과 중복 설치본을 제거한다. 앱의 사용자 데이터와 별도 보관된 설치 파일은 삭제 범위를 따로 지정받았을 때만 제거한다.
 - 설치 뒤에는 최소한 installed bundle의 source commit/build provenance, `codesign --verify --deep --strict`, bundle/team identity, launcher target과 Spotlight index를 확인한다. 실제 실행이 필요한 검증은 [공통 작업 보존 규칙](../AGENTS.md#검증과-사용자-작업-보존) 안에서 수행한다. 실행하지 못하면 launch 검증을 완료로 보고하지 않는다.
-- `/Applications`의 Spotlight용 launcher가 별도 bundle이면 stable launcher identity와 path를 유지하고 stable installed application만 연다. Launcher가 가리키는 target, `mdls`와 `mdfind` 결과를 갱신·검증하며 ephemeral repository path 또는 symlink 자체를 검색 결과로 의존하지 않는다.
+- Spotlight와 LaunchServices에 사용자가 여는 앱은 하나만 등록한다. 서명된 설치본을 직접 등록하고 빌드 결과·동명 실행기를 중복 노출하지 않는다. 별도 실행기에서 단일 설치본으로 전환할 때는 기존 실행기와 대상의 소유·서명을 확인하고, 교체와 색인 확인이 모두 성공할 때까지 원상복구 수단을 남긴다. 시스템 전체 검색 색인이나 다른 앱의 등록은 건드리지 않는다.
 - 반복 build·install 때문에 동일한 Desktop/Documents/Downloads, network volume, camera, microphone 또는 automation permission을 다시 요구하면 먼저 code identity, entitlement diff, install path와 launcher target drift를 defect로 조사한다. 편의를 위해 TCC database를 reset·편집하거나 permission prompt를 자동 승인하지 않는다.
 - 새 protected resource, entitlement, signing team 또는 designated requirement가 실제로 바뀌면 macOS가 새 승인을 요구할 수 있다. 이를 숨기지 않고 변화 이유와 한 번 필요한 사용자 action을 명시한다.
 
